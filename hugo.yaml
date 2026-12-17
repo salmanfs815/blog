@@ -1,6 +1,6 @@
-baseURL: https://example.org/
+baseURL: https://salmanfs.ca/
 languageCode: en-us
-title: Salman's Blog
+title: Salman Siddiqui
 theme: PaperMod
 paginate: 5
 
@@ -10,9 +10,11 @@ buildFuture: false
 buildExpired: false
 
 params:
-  title: Salman's Blog
-  description: Thoughts on software engineering, systems, and building products.
-  keywords: [Software, Engineering, Systems, Architecture, CS, SWE, Algorithms, Projects, Blog, Portfolio]
+  title: Salman Siddiqui
+  description: Senior Software Engineer in Vancouver. Integration architecture with MuleSoft, Salesforce and Workday, plus websites and tools for local organizations.
+  # Fallback image for link previews on pages without their own.
+  images: [/images/profile.jpg]
+  keywords: [Software Engineer, Integration Architect, MuleSoft, Salesforce, Workday, Vancouver, Web Development, Projects, Blog, Portfolio]
   author: Salman Siddiqui
 
   # Contact details for the /work page
@@ -47,11 +49,15 @@ params:
   profileMode:
     enabled: true
     title: Salman Siddiqui
-    subtitle: Senior Software Engineer | Systems Architect
+    subtitle: |-
+      Senior Software Engineer | Systems Architect\
+      I connect business systems like Salesforce and Workday, and build websites and tools for organizations in Vancouver.
     imageUrl: /images/profile.jpg
     buttons:
       - name: Hire Me
         url: /work/
+      - name: About
+        url: /about/
       - name: GitHub
         url: https://github.com/salmanfs815
       - name: LinkedIn
@@ -69,7 +75,7 @@ menu:
       weight: 20
     - identifier: Projects
       name: Projects
-      url: /tags/projects/
+      url: /projects/
       weight: 30
     - identifier: Work
       name: Hire Me

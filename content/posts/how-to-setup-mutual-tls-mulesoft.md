@@ -1,6 +1,7 @@
 ---
 title: How to Setup Mutual TLS in MuleSoft
 date: 2023-06-07T22:49:00.001Z
+weight: 1  # pinned to the top of Posts
 tags:
   - mulesoft
   - tutorial

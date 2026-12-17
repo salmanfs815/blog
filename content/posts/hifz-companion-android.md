@@ -1,6 +1,7 @@
 ---
 title: "Hifz Companion: An Offline-First Revision Scheduler for Android"
 date: 2026-08-04
+description: "An offline-first Android app that schedules Qur'an memorization revision with configurable spaced repetition."
 tags:
   - projects
   - android

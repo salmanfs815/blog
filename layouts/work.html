@@ -42,55 +42,39 @@
     {{- end }}
 
     {{- with .Params.projects }}
-    <h2 id="projects">Client projects</h2>
-    {{- range $p := . }}
-    <section class="work-project">
-      {{- with $.Resources.Get $p.image }}
-      {{- $img := .Resize "960x webp q75" }}
-      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
-        alt="Screenshot: {{ $p.title }}" loading="lazy" decoding="async">
-      {{- else }}
-      {{- warnf "work: screenshot %q not found for %q" $p.image $p.title }}
-      <div class="work-placeholder">Screenshot coming soon</div>
-      {{- end }}
-      <h3>{{ $p.title }}</h3>
-      <p class="work-outcome">{{ $p.outcome }}</p>
-      <p class="work-summary">{{ $p.summary }}</p>
-      {{- if or $p.url $p.post }}
-      <p class="work-links">
-        {{- with $p.url }}
-        <a class="work-link" href="{{ . }}" target="_blank" rel="noopener">{{ (urls.Parse .).Host }}</a>
+    <h2 id="projects">Selected work</h2>
+    <ul class="work-grid">
+      {{- range $p := . }}
+      <li class="work-card">
+        {{- with $p.image }}
+        {{- with $.Resources.Get . }}
+        {{- $img := .Fill "800x500 top webp q75" }}
+        <img class="work-thumb" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+          alt="Screenshot: {{ $p.title }}" loading="lazy" decoding="async">
+        {{- else }}
+        {{- warnf "work: image %q not found for %q" . $p.title }}
         {{- end }}
-        {{- with $p.post }}
-        <a class="work-link" href="{{ . | relURL }}">How I built it</a>
+        {{- else }}
+        <div class="work-thumb work-thumb-text" aria-hidden="true">
+          <span>{{ $p.title }}</span>
+          {{- with $p.tech }}<small>{{ delimit . " · " }}</small>{{ end }}
+        </div>
         {{- end }}
-      </p>
-      {{- end }}
-    </section>
-    {{- end }}
-    {{- end }}
-
-    {{- with .Params.otherProjects }}
-    <h2 id="other-work">Beyond client work</h2>
-    {{- with $.Params.otherProjectsIntro }}
-    <p>{{ . | markdownify }}</p>
-    {{- end }}
-    <ul class="work-other">
-      {{- range . }}
-      <li>
-        {{- with .context }}<p class="work-other-context">{{ . }}</p>{{ end }}
-        <h3>{{ .title }}</h3>
-        <p class="work-other-outcome">{{ .outcome }}</p>
-        {{- with .tech }}
-        <p class="work-other-tech">{{ delimit . " · " }}</p>
-        {{- end }}
-        {{- with .links }}
-        <p class="work-other-links">
-          {{- range . }}
-          <a href="{{ .url | relURL }}">{{ .text }}</a>
+        <div class="work-card-body">
+          {{- with $p.context }}<p class="work-context">{{ . }}</p>{{ end }}
+          <h3>{{ $p.title }}</h3>
+          <p class="work-outcome">{{ $p.outcome }}</p>
+          {{- with $p.summary }}<p class="work-summary">{{ . }}</p>{{ end }}
+          {{- if and $p.tech $p.image }}<p class="work-tech">{{ delimit $p.tech " · " }}</p>{{ end }}
+          {{- with $p.links }}
+          <p class="work-links">
+            {{- range . }}
+            {{- $external := (urls.Parse .url).IsAbs }}
+            <a href="{{ .url | relURL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
+            {{- end }}
+          </p>
           {{- end }}
-        </p>
-        {{- end }}
+        </div>
       </li>
       {{- end }}
     </ul>
