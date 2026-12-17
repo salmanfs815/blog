@@ -147,6 +147,54 @@
     margin-bottom: 0.6rem;
 }
 
+.work .work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+/* "Beyond client work": compact cards, no screenshots */
+.work .work-other {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.work .work-other li {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.work .work-other h3 {
+    margin: 0 0 0.4rem;
+    font-size: 18px;
+}
+
+.work .work-other p {
+    margin: 0 0 0.6rem;
+}
+
+.work .work-other .work-other-context,
+.work .work-other .work-other-tech {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.work .work-other .work-other-links {
+    margin-top: auto;
+    margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
 .work .work-form {
     display: flex;
     flex-direction: column;

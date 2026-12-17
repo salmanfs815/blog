@@ -42,7 +42,7 @@
     {{- end }}
 
     {{- with .Params.projects }}
-    <h2 id="projects">Recent projects</h2>
+    <h2 id="projects">Client projects</h2>
     {{- range $p := . }}
     <section class="work-project">
       {{- with $.Resources.Get $p.image }}
@@ -56,11 +56,44 @@
       <h3>{{ $p.title }}</h3>
       <p class="work-outcome">{{ $p.outcome }}</p>
       <p class="work-summary">{{ $p.summary }}</p>
-      {{- with $p.url }}
-      <p><a class="work-link" href="{{ . }}" target="_blank" rel="noopener">{{ (urls.Parse .).Host }}</a></p>
+      {{- if or $p.url $p.post }}
+      <p class="work-links">
+        {{- with $p.url }}
+        <a class="work-link" href="{{ . }}" target="_blank" rel="noopener">{{ (urls.Parse .).Host }}</a>
+        {{- end }}
+        {{- with $p.post }}
+        <a class="work-link" href="{{ . | relURL }}">How I built it</a>
+        {{- end }}
+      </p>
       {{- end }}
     </section>
     {{- end }}
+    {{- end }}
+
+    {{- with .Params.otherProjects }}
+    <h2 id="other-work">Beyond client work</h2>
+    {{- with $.Params.otherProjectsIntro }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}
+    <ul class="work-other">
+      {{- range . }}
+      <li>
+        {{- with .context }}<p class="work-other-context">{{ . }}</p>{{ end }}
+        <h3>{{ .title }}</h3>
+        <p class="work-other-outcome">{{ .outcome }}</p>
+        {{- with .tech }}
+        <p class="work-other-tech">{{ delimit . " · " }}</p>
+        {{- end }}
+        {{- with .links }}
+        <p class="work-other-links">
+          {{- range . }}
+          <a href="{{ .url | relURL }}">{{ .text }}</a>
+          {{- end }}
+        </p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
     {{- end }}
 
     <h2 id="contact">Let's talk</h2>
