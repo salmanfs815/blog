@@ -28,3 +28,4 @@ I'm open to Senior/Lead Software Engineer or Integration Architect roles, and to
 - [LinkedIn](https://www.linkedin.com/in/salman-s/)
 - [GitHub](https://github.com/salmanfs815)
 - Have a project in mind? [Hire me](/work/).
+{{% resume %}}

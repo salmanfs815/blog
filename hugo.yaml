@@ -17,6 +17,11 @@ params:
   keywords: [Software Engineer, Integration Architect, MuleSoft, Salesforce, Workday, Vancouver, Web Development, Projects, Blog, Portfolio]
   author: Salman Siddiqui
 
+  # Resume link: paste a Google Drive share link to your PDF here (set it to "Anyone with the link").
+  # The Resume button on the home page and the link on About appear only when this is set.
+  # Replace the file in Drive with Manage versions to keep the same link when you update it.
+  resumeURL: ""
+
   # Contact details for the /work page
   contactEmail: hello@salmanfs.ca
   # Formspree form ID (the part after https://formspree.io/f/). Leave empty until created.
