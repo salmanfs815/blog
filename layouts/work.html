@@ -42,25 +42,42 @@
     {{- end }}
 
     {{- with .Params.projects }}
-    <h2 id="projects">Recent projects</h2>
-    {{- range $p := . }}
-    <section class="work-project">
-      {{- with $.Resources.Get $p.image }}
-      {{- $img := .Resize "960x webp q75" }}
-      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
-        alt="Screenshot: {{ $p.title }}" loading="lazy" decoding="async">
-      {{- else }}
-      {{- warnf "work: screenshot %q not found for %q" $p.image $p.title }}
-      <div class="work-placeholder">Screenshot coming soon</div>
+    <h2 id="projects">Selected work</h2>
+    <ul class="work-grid">
+      {{- range $p := . }}
+      <li class="work-card">
+        {{- with $p.image }}
+        {{- with $.Resources.Get . }}
+        {{- $img := .Fill "800x500 top webp q75" }}
+        <img class="work-thumb" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+          alt="Screenshot: {{ $p.title }}" loading="lazy" decoding="async">
+        {{- else }}
+        {{- warnf "work: image %q not found for %q" . $p.title }}
+        {{- end }}
+        {{- else }}
+        <div class="work-thumb work-thumb-text" aria-hidden="true">
+          <span>{{ $p.title }}</span>
+          {{- with $p.tech }}<small>{{ delimit . " · " }}</small>{{ end }}
+        </div>
+        {{- end }}
+        <div class="work-card-body">
+          {{- with $p.context }}<p class="work-context">{{ . }}</p>{{ end }}
+          <h3>{{ $p.title }}</h3>
+          <p class="work-outcome">{{ $p.outcome }}</p>
+          {{- with $p.summary }}<p class="work-summary">{{ . }}</p>{{ end }}
+          {{- if and $p.tech $p.image }}<p class="work-tech">{{ delimit $p.tech " · " }}</p>{{ end }}
+          {{- with $p.links }}
+          <p class="work-links">
+            {{- range . }}
+            {{- $external := (urls.Parse .url).IsAbs }}
+            <a href="{{ .url | relURL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
+            {{- end }}
+          </p>
+          {{- end }}
+        </div>
+      </li>
       {{- end }}
-      <h3>{{ $p.title }}</h3>
-      <p class="work-outcome">{{ $p.outcome }}</p>
-      <p class="work-summary">{{ $p.summary }}</p>
-      {{- with $p.url }}
-      <p><a class="work-link" href="{{ . }}" target="_blank" rel="noopener">{{ (urls.Parse .).Host }}</a></p>
-      {{- end }}
-    </section>
-    {{- end }}
+    </ul>
     {{- end }}
 
     <h2 id="contact">Let's talk</h2>

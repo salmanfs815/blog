@@ -1,6 +1,8 @@
 ---
 title: "New West Masjid Website"
 date: 2026-09-01
+weight: 1  # pinned to the top of Posts
+description: "The fundraising and community website for New Westminster's planned masjid, with donations, milestones, prayer times and a gallery, built with React and TypeScript."
 tags:
   - projects
   - web development

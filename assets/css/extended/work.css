@@ -97,54 +97,109 @@
     font-weight: 600;
 }
 
-.work .work-project {
-    margin-bottom: 2rem;
+/* Selected work: one grid, every card the same size and weight. */
+.work .work-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
 }
 
-/* Divider between projects */
-.work .work-project + .work-project {
-    border-top: 1px solid var(--tertiary);
-    padding-top: 2rem;
-}
-
-.work .work-project img,
-.work .work-placeholder {
-    width: 100%;
-    height: auto;
+.work .work-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--entry);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    overflow: hidden;
 }
 
-.work .work-placeholder {
+/* Screenshots stay small and muted so the words lead; full colour on hover. */
+.work .work-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+    filter: grayscale(0.6) contrast(0.9);
+    opacity: 0.75;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.work .work-card:hover .work-thumb,
+.work .work-card:focus-within .work-thumb {
+    filter: none;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work .work-thumb {
+        transition: none;
+    }
+}
+
+/* Cards without a screenshot get a quiet text tile of the same size. */
+.work .work-thumb-text {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    text-align: center;
     background: var(--code-bg);
     color: var(--secondary);
 }
 
-.work .work-project h3 {
-    margin: 1rem 0 0.2rem;
+.work .work-thumb-text span {
     font-size: 22px;
+    font-weight: 600;
+    color: var(--primary);
 }
 
-.work .work-project .work-outcome {
-    font-size: 18px;
+.work .work-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.2rem 1.1rem;
+}
+
+.work .work-card p {
+    margin: 0 0 0.6rem;
+}
+
+.work .work-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 19px;
+}
+
+.work .work-context,
+.work .work-tech {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+.work .work-outcome {
     font-weight: 500;
     color: var(--primary);
 }
 
-.work .work-project .work-summary {
+.work .work-summary {
     color: var(--secondary);
 }
 
-.work .work-project .work-link {
+.work .work-links {
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
     overflow-wrap: anywhere;
-}
-
-.work .work-project p {
-    margin-bottom: 0.6rem;
 }
 
 .work .work-form {

@@ -1,0 +1,11 @@
+{{- define "main" }}
+<div class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">Page not found</h1>
+  </header>
+  <div class="post-content">
+    <p>That page doesn't exist, or it has moved.</p>
+    <p><a href="{{ "/" | relURL }}">Go to the home page</a>, see <a href="{{ "/projects/" | relURL }}">projects</a>, or <a href="{{ "/work/" | relURL }}">get in touch</a>.</p>
+  </div>
+</div>
+{{- end }}{{/* end main */ -}}
