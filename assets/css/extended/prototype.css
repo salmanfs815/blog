@@ -14,6 +14,12 @@
     color: var(--primary);
 }
 
+.prototype-embed .prototype-note {
+    display: block;
+    font-weight: normal;
+    color: var(--secondary);
+}
+
 .prototype-embed iframe {
     display: block;
     width: 100%;
@@ -34,7 +40,7 @@
     .post-content .prototype-embed iframe {
         width: min(1160px, calc(100vw - 48px));
         max-width: none;
-        height: 1000px;
+        height: 1120px;
         position: relative;
         left: 50%;
         transform: translateX(-50%);

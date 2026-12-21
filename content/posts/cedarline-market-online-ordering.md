@@ -1,7 +1,7 @@
 ---
 title: "Cedarline Market: Online Ordering for a Multi-Location Grocer"
 date: 2026-12-21
-description: "Online ordering and in-store fulfillment for a multi-location grocer: a site audit, a Shopify-based solution design and a clickable prototype."
+description: "Online ordering and in-store fulfillment for a multi-location grocer, from a site audit to a clickable prototype."
 tags:
   - projects
   - shopify
@@ -9,8 +9,6 @@ tags:
   - systems design
   - prototyping
 ---
-
-Online ordering and in-store fulfillment for a multi-location grocer, from a site audit to a clickable prototype.
 
 ## The situation
 
