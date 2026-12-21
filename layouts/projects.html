@@ -1,0 +1,26 @@
+{{- define "main" }}
+{{/* Lists every post tagged "projects", newest first, with its description. */}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}
+  <div class="post-description">{{ . }}</div>
+  {{- end }}
+</header>
+
+{{- with site.Taxonomies.tags.projects }}
+{{- range .Pages.ByDate.Reverse }}
+<article class="post-entry">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">{{ .Title }}</h2>
+  </header>
+  {{- with .Description }}
+  <div class="entry-content">
+    <p>{{ . }}</p>
+  </div>
+  {{- end }}
+  <footer class="entry-footer">{{ .Date.Format "2006" }}</footer>
+  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+{{- end }}
+{{- end }}{{/* end main */}}

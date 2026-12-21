@@ -1,0 +1,2 @@
+{{- /* Renders a resume list item only when params.resumeURL is set in hugo.yaml. */ -}}
+{{- with site.Params.resumeURL }}- [Resume (PDF)]({{ . }}){{ end -}}

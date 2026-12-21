@@ -1,6 +1,7 @@
 ---
 title: Shogi
 metaTitle: Shogi
+description: "A team course project I led: a Shogi game in Julia with four game modes and an AI opponent using Monte Carlo tree search."
 metaDesc: Led team of 5 to develop an interactive desktop application to play
   single or multi-player Shogi, a Japanese chess variant, with various game
   modes and difficulty levels

@@ -1,6 +1,7 @@
 ---
 title: Adaptive Corrosion Protection System
 date: 2020-01-02T06:50:17.530Z
+description: "Desktop software in Python for a soil-sensing corrosion protection device, built as a research assistant at SFU."
 tags:
   - projects
   - work

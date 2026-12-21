@@ -1,6 +1,7 @@
 ---
 title: "AI Job Application Assistant"
 date: 2026-07-20
+description: "A full-stack tool that compares a resume with a job description, suggests evidence-based changes and drafts a cover letter."
 tags:
   - projects
   - web development
