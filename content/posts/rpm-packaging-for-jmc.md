@@ -20,3 +20,5 @@ I was tasked with packaging an RPM for JMC.
 This allowed me to take a deep dive into Maven, Eclipse RCP and RPM build tools.
 
 Here's my [tutorial for how to package JMC as an RPM](/images/rpm-packaging.pdf).
+
+The packaging work is preserved in two read-only repositories on Pagure: [jmc-rpm](https://pagure.io/jmc-rpm/), the RPM packaging I maintained, and [jmc-flatpak](https://pagure.io/jmc-flatpak/), a Flatpak build of JMC that I also worked on.
