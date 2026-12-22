@@ -1,6 +1,7 @@
 ---
 title: "Year in Review: MuleSoft Dev"
 date: 2022-03-21T05:58:33.031Z
+weight: 1  # pinned to the top of Posts
 tags:
   - mulesoft
   - work

@@ -1,6 +1,7 @@
 ---
 title: RPM Packaging for JMC
-date: 2020-01-02T07:47:28.143Z
+date: 2018-12-20
+description: "Packaging JDK Mission Control as an RPM so it could ship in Fedora's official repository."
 tags:
   - work
   - projects

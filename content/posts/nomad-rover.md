@@ -1,6 +1,7 @@
 ---
 title: Nomad Rover
-date: 2020-01-02T07:43:53.017Z
+date: 2018-03-18
+description: "A Mission Hack 2018 prototype: a camera rover with a React control panel and TensorFlow object detection."
 tags:
   - projects
   - hackathon
