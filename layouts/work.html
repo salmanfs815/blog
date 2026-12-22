@@ -70,7 +70,7 @@
           <p class="work-links">
             {{- range . }}
             {{- $external := (urls.Parse .url).IsAbs }}
-            <a href="{{ .url | relURL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .text }}</a>
+            <a href="{{ .url | relURL }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}</a>
             {{- end }}
           </p>
           {{- end }}
