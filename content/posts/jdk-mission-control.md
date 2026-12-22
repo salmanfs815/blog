@@ -43,7 +43,7 @@ I worked on a couple low-hanging fruit in the JIRA when I wasn't busy with packa
 
 ### First patch
 
-The first patch I submitted was for [JMC-6118](https://bugs.openjdk.org/browse/JMC-6118).
+The first patch I submitted was for [JMC-6118](https://bugs.openjdk.org/browse/JMC-6118) ([changeset](https://hg.openjdk.org/jmc/jmc/rev/ecb68ef82eb7)).
 Since JMC was initially developed with Oracle JDK, there were some tests that assumed JFR features were available, even in JDK 8.
 Naturally, these tests were failing with OpenJDK 8 was used for testing.
 
@@ -51,5 +51,5 @@ I modified some POM files to tell Maven to skip JFR-specific tests when running 
 
 ### Some more patches
 
-A few more of my patches were incorporated into the [upstream JMC code](https://github.com/openjdk/jmc),
+A few more of [my patches](https://hg.openjdk.org/jmc/jmc/log?rev=sasiddiq%40redhat.com) were incorporated into the [upstream JMC code](https://github.com/openjdk/jmc),
 addressing issues such as using the default Java when running on Linux and making some error messages more informative.
