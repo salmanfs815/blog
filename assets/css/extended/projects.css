@@ -1,0 +1,5 @@
+/* Projects page: make the intro's link look like a link. */
+.page-header .post-description a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

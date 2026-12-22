@@ -7,4 +7,5 @@ ShowReadingTime: false
 hidemeta: true
 ---
 
-Client work, open source, research and side projects. For freelance work and services, see [Hire me](/work/).
+Client work, open source, research and side projects.\
+For freelance work and services, see [Hire me](/work/).
