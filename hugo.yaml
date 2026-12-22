@@ -11,10 +11,10 @@ buildExpired: false
 
 params:
   title: Salman Siddiqui
-  description: Senior Software Engineer in Vancouver. Integration architecture with MuleSoft, Salesforce and Workday, plus websites and tools for local organizations.
+  description: Senior Software Engineer and systems architect. I design and build backend systems, enterprise integrations, and web and mobile apps.
   # Fallback image for link previews on pages without their own.
   images: [/images/profile.jpg]
-  keywords: [Software Engineer, Integration Architect, MuleSoft, Salesforce, Workday, Vancouver, Web Development, Projects, Blog, Portfolio]
+  keywords: [Software Engineer, Systems Architect, Backend, APIs, Integrations, MuleSoft, Web Development, Mobile Apps, Projects, Portfolio]
   author: Salman Siddiqui
 
   # Resume link: paste a Google Drive share link to your PDF here (set it to "Anyone with the link").
@@ -56,7 +56,7 @@ params:
     title: Salman Siddiqui
     subtitle: |-
       Senior Software Engineer | Systems Architect\
-      I connect business systems like Salesforce and Workday, and build websites and tools for organizations in Vancouver.
+      I design and build software end to end, from backend systems and enterprise integrations to web and mobile apps.
     imageUrl: /images/profile.jpg
     buttons:
       - name: Hire Me

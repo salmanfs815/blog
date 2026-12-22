@@ -3,3 +3,8 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.Params.umamiWebsiteID }}"
   {{- with site.Params.umamiDomains }} data-domains="{{ . }}"{{ end }}></script>
 {{- end }}
+
+{{- /* The home page shows the name large under the photo, so hide the small one in the header there. */ -}}
+{{- if .IsHome }}
+<style>.header .logo > a { display: none; }</style>
+{{- end }}

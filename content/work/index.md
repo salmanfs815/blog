@@ -2,8 +2,8 @@
 title: "Salman Siddiqui: Websites, software & system integrations"
 hideTitleSuffix: true # browser tab and link previews show the title without " | Salman Siddiqui"
 headline: "Software that makes running your organization easier"
-subheadline: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups in Metro Vancouver."
-description: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups in Metro Vancouver."
+subheadline: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups."
+description: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups."
 images:
   - /images/profile.jpg
 layout: work
