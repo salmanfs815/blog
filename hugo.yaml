@@ -20,7 +20,7 @@ params:
   # Resume link: paste a Google Drive share link to your PDF here (set it to "Anyone with the link").
   # The Resume button on the home page and the link on About appear only when this is set.
   # Replace the file in Drive with Manage versions to keep the same link when you update it.
-  resumeURL: ""
+  resumeURL: "https://drive.google.com/file/d/1GhfQlyXLjoXQvjXZndoaJbIv9XZ2xYUY/view"
 
   # Contact details for the /work page
   contactEmail: hello@salmanfs.ca

@@ -74,9 +74,9 @@ projects:
       - text: islamophobiahotline.org
         url: https://islamophobiahotline.org
   - title: Adaptive Corrosion Protection System
-    context: Hardware software · SFU research lab
+    context: Hardware software · SFU research lab, 2017
     image: acps.jpg
-    outcome: Built the lightweight desktop software that controls a custom soil-sensing device over USB.
+    outcome: Led development of the desktop software that controls a custom soil-sensing device over USB, including its device communication protocol.
     summary: Reads soil conditions, calculates protection current and corrosion rate, and drives the hardware.
     tech: [Python, Tkinter, Serial/USB]
     links:
