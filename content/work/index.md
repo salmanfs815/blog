@@ -57,6 +57,7 @@ projects:
         url: /posts/cicsnw-website/
   - title: JDK Mission Control
     context: Open source · Red Hat
+    image: jmc.png
     outcome: Got fixes merged into a widely used Java performance tool, and packaged it for Fedora Linux.
     summary: Upstream bug fixes and features for an OpenJDK project, plus the RPM that put it in Fedora's official repository.
     tech: [Java, Maven, Eclipse RCP, RPM]
