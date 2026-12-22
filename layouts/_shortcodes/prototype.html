@@ -1,0 +1,21 @@
+{{- /*
+  Embeds a self-contained HTML prototype from /static in a sandboxed iframe, with a label and a full-screen link.
+  Usage: {{< prototype src="/prototypes/name.html" title="Name prototype" label="Interactive prototype: concept demo, sample data" >}}
+  Inner content, if any, is shown under the label as a short note.
+*/ -}}
+{{- $src := .Get "src" }}
+{{- $title := .Get "title" | default "Interactive prototype" }}
+{{- $label := .Get "label" | default "Interactive prototype" }}
+{{- if not $src }}
+{{- errorf "prototype shortcode: src is required (%s)" .Position }}
+{{- end }}
+<figure class="prototype-embed">
+  <figcaption>
+    <strong class="prototype-label">{{ $label }}</strong>
+    {{- with .Inner }}
+    <span class="prototype-note">{{ . | markdownify }}</span>
+    {{- end }}
+  </figcaption>
+  <iframe src="{{ $src | relURL }}" title="{{ $title }}" loading="lazy" sandbox="allow-scripts allow-forms"></iframe>
+  <p class="prototype-open"><a href="{{ $src | relURL }}" target="_blank" rel="noopener">Open the prototype full screen</a></p>
+</figure>

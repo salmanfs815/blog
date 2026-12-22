@@ -2,8 +2,8 @@
 title: "Salman Siddiqui: Websites, software & system integrations"
 hideTitleSuffix: true # browser tab and link previews show the title without " | Salman Siddiqui"
 headline: "Software that makes running your organization easier"
-subheadline: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups in Metro Vancouver."
-description: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups in Metro Vancouver."
+subheadline: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups."
+description: "Websites, online ordering, custom tools and system integrations for businesses, nonprofits and community groups."
 images:
   - /images/profile.jpg
 layout: work
@@ -57,6 +57,7 @@ projects:
         url: /posts/cicsnw-website/
   - title: JDK Mission Control
     context: Open source · Red Hat
+    image: jmc.png
     outcome: Got fixes merged into a widely used Java performance tool, and packaged it for Fedora Linux.
     summary: Upstream bug fixes and features for an OpenJDK project, plus the RPM that put it in Fedora's official repository.
     tech: [Java, Maven, Eclipse RCP, RPM]
@@ -74,9 +75,9 @@ projects:
       - text: islamophobiahotline.org
         url: https://islamophobiahotline.org
   - title: Adaptive Corrosion Protection System
-    context: Hardware software · SFU research lab
+    context: Hardware software · SFU research lab, 2017
     image: acps.jpg
-    outcome: Built the lightweight desktop software that controls a custom soil-sensing device over USB.
+    outcome: Led development of the desktop software that controls a custom soil-sensing device over USB, including its device communication protocol.
     summary: Reads soil conditions, calculates protection current and corrosion rate, and drives the hardware.
     tech: [Python, Tkinter, Serial/USB]
     links:

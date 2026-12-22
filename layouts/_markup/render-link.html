@@ -1,0 +1,5 @@
+{{- /* Markdown links: open links to other sites in a new tab. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := in (slice "http" "https") $u.Scheme -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
+{{- /* chomp trailing newline */ -}}

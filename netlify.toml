@@ -12,6 +12,20 @@ command = """\
   hugo build --gc --minify --baseURL "${URL}"
   """
 
+# Deploy previews and branch deploys get their own address, so build them with it.
+# With ${URL} (the live site), every link on a preview would point back to salmanfs.ca.
+[context.deploy-preview]
+command = """\
+  git config core.quotepath false && \
+  hugo build --gc --minify --baseURL "${DEPLOY_PRIME_URL}/"
+  """
+
+[context.branch-deploy]
+command = """\
+  git config core.quotepath false && \
+  hugo build --gc --minify --baseURL "${DEPLOY_PRIME_URL}/"
+  """
+
 # Business card QR code. 302 (temporary) so the destination can change later without browsers caching it.
 [[redirects]]
 from = "/card"

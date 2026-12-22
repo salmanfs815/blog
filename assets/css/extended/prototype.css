@@ -1,0 +1,52 @@
+/* Embedded HTML prototypes (layouts/_shortcodes/prototype.html). Uses PaperMod theme variables. */
+
+.post-content .prototype-embed {
+    margin: 2rem 0;
+}
+
+.prototype-embed figcaption {
+    margin-bottom: 0.75rem;
+    color: var(--secondary);
+}
+
+.prototype-embed .prototype-label {
+    display: block;
+    color: var(--primary);
+}
+
+.prototype-embed .prototype-note {
+    display: block;
+    font-weight: normal;
+    color: var(--secondary);
+}
+
+.prototype-embed iframe {
+    display: block;
+    width: 100%;
+    /* Narrow screens: the prototype stacks the phone above its walkthrough, so it needs the height. */
+    height: 2200px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+@media (min-width: 600px) {
+    .prototype-embed iframe {
+        height: 1850px;
+    }
+}
+
+/* Wide screens: break out of the text column so the walkthrough and phone sit side by side. */
+@media (min-width: 1000px) {
+    .post-content .prototype-embed iframe {
+        width: min(1160px, calc(100vw - 48px));
+        max-width: none;
+        height: 1120px;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.post-content .prototype-embed .prototype-open {
+    margin: 0.75rem 0 0;
+}
