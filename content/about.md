@@ -6,7 +6,7 @@ ShowBreadCrumbs: false
 hidemeta: true
 ---
 
-I've been a software engineer since 2021, mostly on backend and integration work for enterprise clients. I also build websites for community groups, and in my spare time I've been working on [Hifz Companion](/posts/hifz-companion-android/), an Android app for revising Qur'an memorization.
+Since 2021, I've worked mostly on backend systems and integrations for enterprise clients. I also take on freelance projects. Lately I've been working on two apps of my own: [Hifz Companion](/posts/hifz-companion-android/), an Android app for revising Qur'an memorization, and the [AI Job Application Assistant](/posts/ai-job-application-assistant/), which helps tailor a resume and cover letter to a job posting.
 
 ## What I do
 
