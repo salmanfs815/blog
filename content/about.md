@@ -6,7 +6,7 @@ ShowBreadCrumbs: false
 hidemeta: true
 ---
 
-I'm a Senior Software Engineer in Vancouver. I specialize in backend systems, APIs, integrations and enterprise data pipelines: getting systems like Salesforce and Workday to share data reliably, so nobody has to copy it by hand.
+I've been a software engineer since 2021, mostly on backend and integration work for enterprise clients. I also build websites for community groups, and in my spare time I've been working on [Hifz Companion](/posts/hifz-companion-android/), an Android app for revising Qur'an memorization.
 
 ## What I do
 
