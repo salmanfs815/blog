@@ -38,6 +38,6 @@ The LSTM, polynomial regression and SVR models all agreed on the ranking: the US
 
 ## Looking back
 
-The ranking held up. The numbers didn't. Our SVR forecast the US at nearly 18 million confirmed cases by mid-July. In reality, the US [passed 4 million on July 23, 2020](https://www.npr.org/sections/coronavirus-live-updates/2020/07/23/894688178/u-s-hits-4-million-cases-of-coronavirus-adding-a-million-new-cases-in-just-15-da).
+Our ranking turned out right, but the numbers were way off. Our SVR forecast the US at nearly 18 million confirmed cases by mid-July. In reality, the US [passed 4 million on July 23, 2020](https://www.npr.org/sections/coronavirus-live-updates/2020/07/23/894688178/u-s-hits-4-million-cases-of-coronavirus-adding-a-million-new-cases-in-just-15-da).
 
-That gap is the most useful lesson from the project. A model that only sees a curve assumes the future will behave like the past. It can't know that people will stay home, that testing will change, or that policies will shift. We noted that limit in our report, but seeing the size of the miss makes it real: a forecast is only as good as what its inputs can see.
+The models only knew the curve, so they couldn't know about lockdowns, more testing or policy changes. We mentioned that in the report, but I didn't expect the miss to be that big.

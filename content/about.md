@@ -1,12 +1,12 @@
 ---
 title: "About"
-description: "Salman Siddiqui is a Senior Software Engineer who builds backend systems, APIs and integrations, and web and mobile apps."
+description: "I'm a senior software engineer. I build backend systems and integrations, and web and mobile apps."
 ShowReadingTime: false
 ShowBreadCrumbs: false
 hidemeta: true
 ---
 
-I'm a Senior Software Engineer in Vancouver. I specialize in backend systems, APIs, integrations and enterprise data pipelines: getting systems like Salesforce and Workday to share data reliably, so nobody has to copy it by hand.
+Since 2021, I've worked mostly on backend systems and integrations for enterprise clients. I also take on freelance projects. Lately I've been working on two apps of my own: [Hifz Companion](/posts/hifz-companion-android/), an Android app for revising Qur'an memorization, and the [AI Job Application Assistant](/posts/ai-job-application-assistant/), which helps tailor a resume and cover letter to a job posting.
 
 ## What I do
 

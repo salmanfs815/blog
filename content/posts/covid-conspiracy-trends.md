@@ -34,7 +34,7 @@ Built in Python, in a Jupyter notebook:
 
 ![Google search interest from February to August 2020. WHO searches peak in mid-March, hydroxychloroquine spikes in late March, 5G peaks in early April, Plandemic spikes in early May, and Bill Gates searches stay low but steady.](/images/covid-conspiracy-trends/google-search-trends.png)
 
-The pattern is striking. Searches for the WHO, the baseline, jump in mid-March as the pandemic takes hold. Within days, the conspiracy theories follow: hydroxychloroquine spikes in late March, 5G climbs to its peak in early April, and Plandemic flares up when the video goes viral in early May. Hydroxychloroquine flares up twice more over the summer. Misinformation didn't trickle in slowly. It arrived almost as soon as the public's attention did.
+Searches for the WHO, the baseline, jump in mid-March as the pandemic takes hold. Within days, the conspiracy theories follow: hydroxychloroquine spikes in late March, 5G climbs to its peak in early April, and Plandemic flares up when the video goes viral in early May. Hydroxychloroquine flares up twice more over the summer. So the misinformation showed up almost as soon as people started paying attention.
 
 ## Looking back
 
