@@ -55,6 +55,15 @@ projects:
         url: https://cicsnw.org
       - text: How I built it
         url: /posts/cicsnw-website/
+  - title: Salesforce Account integration
+    context: System integration · Salesforce, via NTT DATA
+    image: salesforce-integration.png
+    outcome: Rebuilt a batch integration as an event-driven flow that met a 15-minute SLA, with no critical incidents after launch.
+    summary: Keeps business unit company records and their Account links in sync in Salesforce's internal CRM, across several teams' systems.
+    tech: [MuleSoft, Kafka, Salesforce, REST APIs]
+    links:
+      - text: Read the case study
+        url: /posts/salesforce-account-integration/
   - title: JDK Mission Control
     context: Open source · Red Hat
     image: jmc.png
