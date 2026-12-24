@@ -1,6 +1,6 @@
 ---
 title: "About"
-description: "Salman Siddiqui is a Senior Software Engineer who builds backend systems, APIs and integrations, and web and mobile apps."
+description: "I'm a senior software engineer. I build backend systems and integrations, and web and mobile apps."
 ShowReadingTime: false
 ShowBreadCrumbs: false
 hidemeta: true

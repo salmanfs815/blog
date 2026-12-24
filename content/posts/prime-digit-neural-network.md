@@ -48,4 +48,4 @@ After 50 epochs of training in mini-batches of 64, the network classified **97.0
 
 ## What I took from it
 
-This assignment is where neural networks stopped being magic for me. Once you've derived the gradient of a dense layer yourself, the libraries make a lot more sense. It also taught a habit that applies well beyond machine learning: prove the machinery on a small problem with a known answer before pointing it at the real one.
+After writing backprop by hand, the libraries made a lot more sense to me. I also got into the habit of testing on a small problem with a known answer before trying the real one.

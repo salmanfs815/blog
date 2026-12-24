@@ -24,7 +24,7 @@ I started with an audit of the existing site:
 - **Unclear delivery fees**, so customers couldn't see a final price before ordering.
 - **A chatbot that promised a human reply** but led only to a contact form.
 
-Taken together, the site didn't look trustworthy enough for a time-sensitive grocery order.
+All of this made the site hard to trust with a grocery order.
 
 ## The goal
 
