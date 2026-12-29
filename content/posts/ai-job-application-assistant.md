@@ -13,6 +13,8 @@ tags:
   - react
 ---
 
+*Update, December 2026: this post covers the first version. [Part 2](/posts/ai-job-application-assistant-job-feed/) covers the job feed, application tracking and what changed since.*
+
 Applying to jobs is repetitive. For every role, there is usually some amount of resume tailoring required: identifying relevant experience, surfacing the right skills, adjusting wording, and writing a cover letter that matches the position.
 
 This is a reasonable process, but it is also time-consuming. It is easy to overlook an important requirement in a job description or to make a change that is not actually supported by the resume.
