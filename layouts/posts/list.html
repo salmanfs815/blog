@@ -1,0 +1,65 @@
+{{- define "main" }}
+{{/* The Posts page: posts with "pinned: true" first, marked as pinned, then the rest newest first.
+     Pinning is a param and not a weight, because a weight would also reorder the RSS feed, tag pages
+     and the previous/next links on posts. Otherwise this follows the theme's list.html. */}}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . | markdownify }}</div>
+  {{- end }}
+</header>
+
+{{- $posts := .RegularPages }}
+{{- $pinned := where $posts "Params.pinned" true }}
+{{- $rest := where $posts "Params.pinned" "ne" true }}
+{{- $paginator := .Paginate (union $pinned $rest) }}
+
+{{- range $paginator.Pages }}
+<article class="post-entry">
+  {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">
+      {{- .Title }}
+      {{- if .Draft }}
+      <span class="entry-hint">Draft</span>
+      {{- end }}
+    </h2>
+  </header>
+  {{- if (ne (.Param "hideSummary") true) }}
+  <div class="entry-content">
+    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+  </div>
+  {{- end }}
+  <footer class="entry-footer">
+    {{- if .Params.pinned }}
+    <span class="pinned">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M12 16v6" />
+        <path d="M8 3h8" />
+        <path d="M9 3v7l-4 4v2h14v-2l-4-4V3" />
+      </svg>Pinned</span>&nbsp;·&nbsp;
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    {{- partial "post_meta.html" . -}}
+    {{- end }}
+  </footer>
+  <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+</article>
+{{- end }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="pagination">
+    {{- if $paginator.HasPrev }}
+    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«&nbsp;{{ i18n "prev_page" }}&nbsp;</a>
+    {{- end }}
+    {{- if $paginator.HasNext }}
+    <a class="next" href="{{ $paginator.Next.URL | absURL }}">{{ i18n "next_page" }}&nbsp;&nbsp;»</a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end }}
+{{- end }}{{/* end main */}}

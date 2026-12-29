@@ -1,0 +1,14 @@
+/* Pinned label on the Posts page. */
+.pinned {
+    color: var(--primary);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.pinned svg {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-inline-end: 4px;
+    vertical-align: -2px;
+}

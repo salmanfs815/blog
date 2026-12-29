@@ -1,6 +1,7 @@
 ---
 title: "From Batch to Near Real Time: A Salesforce Account Integration"
 date: 2025-11-30
+pinned: true  # shown first on the Posts page, marked with a pin
 description: "A MuleSoft integration for Salesforce's internal CRM, rebuilt from a scheduled batch job into an event-driven flow on Kafka to meet a 15-minute SLA."
 tags:
   - projects
