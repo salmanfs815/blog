@@ -8,9 +8,9 @@ tags:
   - kotlin
 ---
 
-Hifz Companion is an Android app I built to make Qur'an memorization revision more manageable. It is available on [Google Play](https://play.google.com/store/apps/details?id=ca.salmanfs.hifzcompanion), and the code is [open source](https://github.com/salmanfs815/HifzCompanion).
+*Update, December 2026: I corrected a few details that have changed since August. [Hifz Companion Is on Google Play](/posts/hifz-companion-google-play/) covers what's new.*
 
-*Updated December 2026: I corrected a few details that have changed since August. [Hifz Companion Is on Google Play](/posts/hifz-companion-google-play/) covers what's new.*
+Hifz Companion is an Android app I built to make Qur'an memorization revision more manageable. It is available on [Google Play](https://play.google.com/store/apps/details?id=ca.salmanfs.hifzcompanion), and the code is [open source](https://github.com/salmanfs815/HifzCompanion).
 
 The problem it solves is simple to describe, but more involved to model well: once someone has memorized a growing set of pages, remembering *what* to revise each day becomes a planning problem. Some pages are newly memorized and need frequent repetition. Some are well-established and should still be revisited before they fade. Others have become weak and need immediate, repeated attention. A flat checklist does not express those differences very well.
 
