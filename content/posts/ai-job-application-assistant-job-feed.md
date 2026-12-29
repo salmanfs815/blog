@@ -78,7 +78,8 @@ To prevent that, "not modified" is its own kind of result, and asking it for pos
 @Override
 public List<Posting> postings() {
   if (notModified) {
-    throw new IllegalStateException("A 'not modified' result has no listing to read");
+    throw new IllegalStateException(
+        "A 'not modified' result has no listing to read");
   }
   return postings;
 }
