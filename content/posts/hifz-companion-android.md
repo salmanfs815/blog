@@ -1,14 +1,16 @@
 ---
 title: "Hifz Companion: An Offline-First Revision Scheduler for Android"
 date: 2026-08-04
-description: "An offline-first Android app that schedules Qur'an memorization revision with configurable spaced repetition."
+description: "An offline-first Android app that schedules Qur'an memorization revision with spaced repetition."
 tags:
   - projects
   - android
   - kotlin
 ---
 
-Hifz Companion is an Android app I built to make Qur'an memorization revision more manageable. It is available as an [open-source project](https://github.com/salmanfs815/HifzCompanion), with signed APK releases available from GitHub.
+*Update, December 2026: I corrected a few details that have changed since August. [Hifz Companion Is on Google Play](/posts/hifz-companion-google-play/) covers what's new.*
+
+Hifz Companion is an Android app I built to make Qur'an memorization revision more manageable. It is available on [Google Play](https://play.google.com/store/apps/details?id=ca.salmanfs.hifzcompanion), and the code is [open source](https://github.com/salmanfs815/HifzCompanion).
 
 The problem it solves is simple to describe, but more involved to model well: once someone has memorized a growing set of pages, remembering *what* to revise each day becomes a planning problem. Some pages are newly memorized and need frequent repetition. Some are well-established and should still be revisited before they fade. Others have become weak and need immediate, repeated attention. A flat checklist does not express those differences very well.
 
@@ -23,16 +25,16 @@ The first idea was not "build a spaced-repetition app." It was to answer a more 
 That led to three queues:
 
 - **New** pages move through a short stabilization schedule.
-- **Long-term** pages are rotated on a configurable interval.
+- **Long-term** pages come up at least once per review cycle, which the app sets from how much is memorized.
 - **Recovery** pages receive priority after a Weak or Failed review.
 
-During a review session, a user rates a page as Strong, Good, Weak, or Failed. That result updates the page's state and determines when it will appear again. A strong long-term review can extend the next interval, while a weak or failed result moves the page into a recovery path. Recovery requires consecutive Strong reviews before a page returns to normal rotation.
+During a review session, a user rates a page as Strong, Good, Weak, or Failed. That result updates the page's state and determines when it will appear again. A Strong long-term review puts the page late in the next review cycle, but never past it, while a Weak or Failed result moves the page into a recovery path. Recovery requires consecutive Strong reviews before a page returns to normal rotation.
 
-The result is intentionally not a black-box algorithm. The schedules, daily capacity, maximum overload, review order, and minimum daily long-term workload are all configurable. The app should help people maintain a realistic routine, rather than insist that one schedule fits everyone.
+The result is intentionally not a black-box algorithm. The app works out a review cycle and daily goal from how much is memorized, and both can be changed, along with the review order. The app should help people maintain a realistic routine, rather than insist that one schedule fits everyone.
 
 ## The scheduler is the core of the app
 
-The most important design decision was to make the scheduler a pure Kotlin module with no Android dependency. Given a page's current `Progress`, a review result, the date, and a `SchedulerConfig`, it returns the next state.
+The most important design decision was to make the scheduler a pure Kotlin module with no Android dependency. Given a page's current `Progress`, a review result, the date, a `SchedulerConfig`, and how many pages are already due on each day, it returns the next state.
 
 Conceptually, it looks like this:
 
@@ -41,7 +43,8 @@ fun scheduleNext(
     progress: Progress,
     result: ReviewResult,
     today: LocalDate,
-    config: SchedulerConfig
+    config: SchedulerConfig,
+    load: DueLoad
 ): Progress
 ```
 
@@ -93,12 +96,12 @@ This is more structure than a small app strictly requires, but it paid off in a 
 
 The app is written in Kotlin using Coroutines and Flow. Jetpack Compose and Material 3 were a good fit for a state-driven Android UI, while adaptive Compose layouts allow the app to work well on larger screens without maintaining a separate tablet UI.
 
-For persistence, I chose Room because the data has real relationships: page progress, review events, scheduler state, and migrations all benefit from a relational local database. DataStore is a better fit for smaller preference-style values such as appearance and capacity settings.
+For persistence, I chose Room because the data has real relationships: page progress, review events, scheduler state, and migrations all benefit from a relational local database. DataStore is a better fit for smaller preference-style values such as appearance and the review plan.
 
 Other important pieces of the stack are:
 
 - **Hilt** for dependency injection and clear composition at the app boundary.
-- **WorkManager** for resilient notification scheduling and periodic backup work that respects Android background-execution constraints.
+- **AlarmManager** for reminders, and **WorkManager** for periodic backups that respect Android background-execution constraints.
 - **Google Identity Services and the Drive API** for the optional private backup flow.
 - **Kotlinx Serialization** for portable, versioned JSON snapshots.
 - **Android Keystore and Tink** to protect locally stored OAuth material.
@@ -108,11 +111,11 @@ I chose familiar Android platform libraries over introducing a backend or a cust
 
 ## Testing the rules, not only the screens
 
-The most valuable tests are not visual tests. They exercise the policy: queue transitions, capacity and overload behaviour, custom intervals, recovery exit rules, inactive pages, review ordering, and due-date selection.
+The most valuable tests are not visual tests. They exercise the policy: queue transitions, daily limits, review cycle length, recovery exit rules, inactive pages, review ordering, and due-date selection.
 
 There are also end-to-end JVM tests for the offline journey—onboarding, daily queue creation, review, recovery, and history—and for backups. The backup test uses in-memory Drive storage and separate source and destination repositories. This models a restore on a fresh installation without requiring live Google credentials in CI.
 
-Instrumentation tests cover the Compose onboarding and the offline path. OAuth consent and real notification delivery remain in a manual release checklist because they depend on external accounts, Play Services, and OS scheduling behaviour.
+Instrumentation tests cover the Compose onboarding and the offline path, and reminders are tested on an idle emulator. OAuth consent, and reminders on phones with their own battery savers, remain in a manual release checklist.
 
 ## What I learned
 
@@ -122,4 +125,4 @@ It also made me more deliberate about boundaries. A pure scheduling engine is ea
 
 Hifz Companion is still evolving, but it is already a useful example of how a focused personal workflow can become a real product: one with clear constraints, meaningful state, and technical decisions shaped by the people who will rely on it.
 
-The source code, releases, architecture notes, and testing guide are available on [GitHub](https://github.com/salmanfs815/HifzCompanion).
+The app is on [Google Play](https://play.google.com/store/apps/details?id=ca.salmanfs.hifzcompanion). The source code, architecture notes, and testing guide are available on [GitHub](https://github.com/salmanfs815/HifzCompanion).
